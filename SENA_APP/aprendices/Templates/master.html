@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <title>{% block title %}SENA APP{% endblock %}</title>
+
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navegación principal */
+nav {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+nav ul li a:hover {
+    background: rgba(52, 152, 219, 0.2);
+    transform: translateY(-2px);
+}
+
+nav ul li a:active {
+    background: #3498db;
+}
+
+nav + nav {
+    margin-top: 1.5rem;
+}
+
+/* Contenido principal */
+main {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    width: 100%;
+}
+
+.content-block {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+/* Títulos */
+h1 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Sección de bienvenida */
+section {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+section h1 {
+    color: #27ae60;
+    margin-bottom: 1rem;
+    font-size: 3rem;
+}
+
+section p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #555;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+section p:first-of-type {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* Tarjetas informativas */
+.aprendiz-info {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+    overflow-x: auto;
+}
+
+.aprendiz-info:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(-3px);
+}
+
+.aprendiz-info li {
+    list-style: none;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 1rem;
+    word-wrap: break-word;
+}
+
+.aprendiz-info li:last-child {
+    border-bottom: none;
+}
+
+.aprendiz-info li:first-child {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    margin-bottom: 0.5rem;
+}
+
+/* Scroll para campos largos */
+.info-content {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 0.5rem;
+}
+
+.info-content::-webkit-scrollbar {
+    height: 8px;
+}
+
+.info-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.info-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.info-content::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Texto largo con tooltip */
+.long-text {
+    display: inline-block;
+    max-width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+}
+
+/* Encabezados y botones */
+.info-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.info-count {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-success {
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-primary {
+    background: #27ae60;
+    color: white;
+    padding: 0.8rem 1.5rem;
+}
+
+.btn-primary:hover {
+    background: #229954;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-secondary {
+    background: #3498db;
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.btn-secondary:hover {
+    background: #2980b9;
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+    padding: 1rem 2rem;
+}
+
+.btn-success:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Estados vacíos */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 2px dashed #dee2e6;
+}
+
+.empty-state h4,
+.empty-state p,
+.empty-state .empty-icon {
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    margin-bottom: 2rem;
+}
+
+.empty-state .empty-icon {
+    font-size: 2rem;
+}
+
+/* Footer */
+footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #74b9ff;
+}
+
+footer i {
+    margin-left: 0.5rem;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+    }
+    
+    nav ul li a {
+        padding: 0.6rem 1rem;
+        width: 200px;
+        text-align: center;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    .content-block {
+        padding: 1.5rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    section h1 {
+        font-size: 2.2rem;
+    }
+
+    section p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .aprendiz-info {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    section h1 {
+        font-size: 2rem;
+    }
+
+    .btn-primary,
+    .btn-success {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Accesibilidad */
+nav ul li a:focus,
+footer a:focus,
+.btn-primary:focus,
+.btn-secondary:focus,
+.btn-success:focus {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{% url 'aprendices:inicio'%}">Inicio</a></li>
+            <li><a href="{% url 'aprendices:lista_aprendices' %}">Aprendices</a></li>
+            <li><a href="{% url 'instructores:lista_instructores' %}">Instructores</a></li>
+            <li><a href="{% url 'programas:lista_programas' %}">Programas</a></li>
+            <li><a href="{% url 'aprendices:lista_cursos' %}">Cursos</a></li>
+            <li><a href="{% url 'admin:index' %}">Administración</a></li>
+            
+        </ul>
+    </nav>
+    
+    <main>
+        <div class="content-block">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <p>🎓 Desarrollado por Sebastian Perilla Rodriguez</p>
+        <p>📅 2025 - SENA ADSO</p>
+        <p>GitHub: <a href="https://github.com/sebastianPR890"><i class="bi bi-github"></i> Repositorio</a></p>
+    </footer>
+</body>
+</html>

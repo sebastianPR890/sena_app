@@ -1,0 +1,44 @@
+{% extends 'master.html' %}
+
+{% block title %}Lista de Cursos SENA - SENA APP{% endblock %}
+
+{% block content %}
+<div class="info-header">
+    <h1>Lista de Cursos SENA</h1>
+    <div class="info-count">
+        <span>Total: {{ total_cursos }} Cursos</span>
+        <a href="{% url 'admin:aprendices_curso_add' %}" class="btn-primary">Nuevo Curso</a>
+    </div>
+</div>
+
+{% if lista_cursos %}
+    {% for curso in lista_cursos %}
+    <div class="aprendiz-info">
+        <ul>
+            <li><strong><a href="curso/{{curso.id}}">{{ curso.codigo }}</a></strong></li>
+            <li><strong>Nombre Curso:</strong> <span class="info-content long-text">{{ curso.nombre }}</span></li>
+            <li><strong>Programa de Formación:</strong> <span class="info-content long-text">{{ curso.programa }}</span></li>
+            <li><strong>Instructor:</strong> <span class="info-content">{{ curso.instructor_coordinador }}</span></li>
+            <li><strong>Fecha Inicio:</strong> <span class="info-content">{{ curso.fecha_inicio|date:"d/m/Y" }}</span></li>
+            <li><strong>Fecha Finalización:</strong> <span class="info-content">{{ curso.fecha_fin|date:"d/m/Y" }}</span></li>
+            <li><strong>Horario:</strong> <span class="info-content">{{ curso.horario }}</span></li>
+            <li><strong>Estado:</strong> <span class="info-content">{{ curso.estado }}</span></li>
+            <li>
+                <a href="{% url 'admin:aprendices_curso_change' curso.pk %}" class="btn-secondary">
+                    Editar
+                </a>
+            </li>
+        </ul>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">📚</div>
+    <h4>No hay Cursos registrados</h4>
+    <p>Aún no se han registrado Cursos en el sistema.</p>
+    <a href="{% url 'admin:aprendices_curso_add' %}" class="btn-success">
+        Registrar Primer Curso
+    </a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'master.html' %}
+
+{% block content %}
+<div class="aprendiz-info">
+    <ul>
+        <li>📚 Información del Curso</li>
+        <li><strong>Nombre:</strong> <span class="info-content long-text">{{ curso.nombre }}</span></li>
+        <li><strong>Programa:</strong> <span class="info-content long-text">{{ curso.programa }}</span></li>
+        <li><strong>Código:</strong> <span class="info-content">{{ curso.codigo }}</span></li>
+        <li><strong>Estado:</strong> <span class="info-content">{{ curso.estado }}</span></li>
+        <li><strong>Ambiente:</strong> <span class="info-content">{{ curso.aula }}</span></li>
+        <li><strong>Horario:</strong> <span class="info-content">{{ curso.horario }}</span></li>
+        <li><strong>Fecha Inicio:</strong> <span class="info-content">{{ curso.fecha_inicio }}</span></li>
+        <li><strong>Fecha Finalización:</strong> <span class="info-content">{{ curso.fecha_fin }}</span></li>
+        {% if curso.observaciones %}
+        <li><strong>Observaciones:</strong> <span class="info-content long-text">{{ curso.observaciones }}</span></li>
+        {% endif %}
+    </ul>
+</div>
+
+<div class="aprendiz-info">
+    <ul>
+        <li>👨‍🎓 Aprendices Registrados ({{ aprendices_curso|length }} estudiantes)</li>
+        {% for aprendiz in aprendices_curso %}
+        <li>{{ aprendiz }}</li>
+        {% endfor %}
+        {% if aprendices_curso %}
+        <li>
+            <a href="{% url 'aprendices:lista_aprendices' %}" class="btn-secondary">
+                Ver Lista Completa de Aprendices
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</div>
+
+<div class="aprendiz-info">
+    <ul>
+        <li>👨‍🏫 Instructores del Curso ({{ instructores_curso|length }} instructores)</li>
+        {% for instructor in instructores_curso %}
+        <li>{{ instructor }}</li>
+        {% endfor %}
+        {% if instructores_curso %}
+        <li>
+            <a href="{% url 'instructores:lista_instructores' %}" class="btn-secondary">
+                Ver Lista Completa de Instructores
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "master.html" %}
+
+{% block title %}Lista de Programas SENA - SENA APP{% endblock %}
+
+{% block content %}
+<div class="info-header">
+    <h1>Lista de Programas que el SENA ofrece</h1>
+    <div class="info-count">
+        <span>Total: {{ total_programas }} Programas</span>
+        <a href="{% url 'admin:programas_programa_add' %}" class="btn-primary">
+            Nuevo Programa
+        </a>
+    </div>
+</div>
+
+{% if lista_programas %}
+    {% for programa in lista_programas %}
+    <div class="aprendiz-info">
+        <ul>
+            <li><a href="programa/{{ programa.id }}"><strong>{{ programa.nombre }}</strong></a></li>
+            <li><strong>Nombre:</strong> <span class="info-content long-text">{{ programa.nombre }}</span></li>
+            <li><strong>Duración:</strong> <span class="info-content">{{ programa.duracion_meses }} meses</span></li>
+            <li><strong>Descripción:</strong> <span class="info-content long-text">{{ programa.descripcion }}</span></li>
+            <li>
+                <a href="{% url 'admin:programas_programa_change' programa.pk %}" class="btn-secondary">
+                    Editar
+                </a>
+            </li>
+        </ul>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">🎓</div>
+    <h4>No hay Programas registrados</h4>
+    <p>Aún no se han registrado Programas en el sistema.</p>
+    <a href="{% url 'admin:programas_programa_add' %}" class="btn-success">
+        Registrar Primer Programa
+    </a>
+</div>
+{% endif %}
+{% endblock %}

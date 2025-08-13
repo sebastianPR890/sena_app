@@ -1,0 +1,27 @@
+{% extends "master.html" %}
+
+{% block title %}Detalle Instructor - SENA APP{% endblock %}
+
+{% block content %}
+
+<div class="aprendiz-info">
+    <ul>
+        <li>👨‍🏫 Perfil del Instructor</li>
+        <li><strong>Nombre Completo:</strong> <span class="info-content">{{ instructor.nombre_completo }}</span></li>
+        <li><strong>Documento Identidad:</strong> <span class="info-content">{{ instructor.documento_identidad }}</span></li>
+        <li><strong>Tipo Documento:</strong> <span class="info-content">{{ instructor.tipo_documento }}</span></li>
+        <li><strong>Fecha Nacimiento:</strong> <span class="info-content">{{ instructor.fecha_nacimiento|date:"d/m/Y" }}</span></li>
+        <li><strong>Correo:</strong> <span class="info-content"><a href="mailto:{{ instructor.correo }}">{{ instructor.correo }}</a></span></li>
+        <li><strong>Teléfono:</strong> <span class="info-content">{{ instructor.telefono }}</span></li>
+        <li><strong>Ciudad:</strong> <span class="info-content">{{ instructor.ciudad }}</span></li>
+        <li><strong>Dirección:</strong> <span class="info-content long-text">{{ instructor.direccion }}</span></li>
+        <li><strong>Nivel Educativo:</strong> <span class="info-content long-text">{{ instructor.nivel_educativo }}</span></li>
+        <li><strong>Especialidad:</strong> <span class="info-content long-text">{{ instructor.especialidad }}</span></li>
+        <li>
+            <a href="{% url 'admin:instructores_instructor_change' instructor.pk %}" class="btn-secondary">
+                Editar Instructor
+            </a>
+        </li>
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'master.html' %}
+{% block title %}Detalles Aprendiz - SENA APP{% endblock %}
+{% block content %}
+
+<div class="aprendiz-info">
+    <ul>
+        <li>👨‍🎓 Perfil del Aprendiz</li>
+        <li><strong>Nombre Completo:</strong> <span class="info-content">{{ aprendiz.nombre_completo }}</span></li>
+        <li><strong>Documento Identidad:</strong> <span class="info-content">{{ aprendiz.documento_identidad }}</span></li>
+        <li><strong>Nombre:</strong> <span class="info-content">{{ aprendiz.nombre }}</span></li>
+        <li><strong>Apellido:</strong> <span class="info-content">{{ aprendiz.apellido }}</span></li>
+        <li><strong>Fecha Nacimiento:</strong> <span class="info-content">{{ aprendiz.fecha_nacimiento|date:"d/m/Y" }}</span></li>
+        <li><strong>Correo:</strong> <span class="info-content"><a href="mailto:{{ aprendiz.correo }}">{{ aprendiz.correo }}</a></span></li>
+        <li><strong>Teléfono:</strong> <span class="info-content">{{ aprendiz.telefono }}</span></li>
+        <li><strong>Ciudad:</strong> <span class="info-content">{{ aprendiz.ciudad }}</span></li>
+    </ul>
+</div>
+{% endblock %}

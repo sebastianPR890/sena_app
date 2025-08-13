@@ -1,0 +1,41 @@
+{% extends 'master.html' %}
+{% block title %}Lista de Aprendices SENA - SENA APP{% endblock %}
+{% block content %}
+<div class="info-header">
+    <h1>Lista de Aprendices SENA</h1>
+    <div class="info-count">
+        <span>Total: {{ total_aprendices }} aprendices</span>
+        <a href="{% url 'admin:aprendices_aprendiz_add' %}" class="btn-primary">
+            Nuevo Aprendiz
+        </a>
+    </div>
+</div>
+
+{% if lista_aprendices %}
+    {% for aprendiz in lista_aprendices %}
+    <div class="aprendiz-info">
+        <ul>
+            <li><strong><a href="{% url 'aprendices:detalle_aprendiz' aprendiz.pk %}">Detalles del Aprendiz</a></strong></li>
+            <li><strong>Nombre:</strong> <span class="info-content">{{ aprendiz.nombre_completo }}</span></li>
+            <li><strong>Teléfono:</strong> <span class="info-content">{{ aprendiz.telefono }}</span></li>
+            <li><strong>Ciudad:</strong> <span class="info-content">{{ aprendiz.ciudad }}</span></li>
+            <li><strong>Programa:</strong> <span class="info-content long-text">{{ aprendiz.programa }}</span></li>
+            <li>
+                <a href="{% url 'admin:aprendices_aprendiz_change' aprendiz.pk %}" class="btn-secondary">
+                    Editar
+                </a>
+            </li>
+        </ul>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">👨‍🎓</div>
+    <h4>No hay aprendices registrados</h4>
+    <p>Aún no se han registrado aprendices en el sistema.</p>
+    <a href="{% url 'admin:aprendices_aprendiz_add' %}" class="btn-success">
+        Registrar Primer Aprendiz
+    </a>
+</div>
+{% endif %}
+{% endblock %}

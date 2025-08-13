@@ -1,0 +1,41 @@
+{% extends "master.html" %}
+
+{% block title %}Lista de Instructores SENA - SENA APP{% endblock %}
+
+{% block content %}
+<div class="info-header">
+    <h1>Lista de Instructores SENA</h1>
+    <div class="info-count">
+        <span>Total: {{ total_instructores }} Instructores registrados</span>
+        <a href="{% url 'admin:instructores_instructor_add' %}" class="btn-primary">
+            Nuevo Instructor
+        </a>
+    </div>
+</div>
+
+{% if lista_instructores %}
+    {% for instructor in lista_instructores %}
+    <div class="aprendiz-info">
+        <ul>
+            <li><a href="instructor/{{ instructor.id }}"><strong>{{ instructor.nombre_completo }}</strong></a></li>
+            <li><strong>Correo:</strong> <span class="info-content"><a href="mailto:{{ instructor.correo }}">{{ instructor.correo }}</a></span></li>
+            <li><strong>Teléfono:</strong> <span class="info-content">{{ instructor.telefono }}</span></li>
+            <li><strong>Ciudad:</strong> <span class="info-content">{{ instructor.ciudad }}</span></li>
+            <li><strong>Especialidad:</strong> <span class="info-content long-text">{{ instructor.especialidad }}</span></li>
+            <li>
+                <a href="{% url 'admin:instructores_instructor_change' instructor.pk %}" class="btn-secondary">Editar</a>
+            </li>
+        </ul>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">👨‍🏫</div>
+    <h4>No hay Instructores registrados</h4>
+    <p>Aún no se han registrado Instructores en el sistema.</p>
+    <a href="{% url 'admin:instructores_instructor_add' %}" class="btn-success">
+        Registrar Primer Instructor
+    </a>
+</div>
+{% endif %}
+{% endblock %}

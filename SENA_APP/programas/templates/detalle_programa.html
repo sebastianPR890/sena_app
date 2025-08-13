@@ -1,0 +1,22 @@
+{% extends 'master.html' %}
+
+{% block title %}Detalles Programa - SENA APP{% endblock %}
+    
+{% block content %}
+<div class="aprendiz-info">
+    <ul>
+        <li>🎓 Información del Programa de Formación</li>
+        <li><strong>Nombre:</strong> <span class="info-content long-text">{{ programa.nombre }}</span></li>
+        <li><strong>Código:</strong> <span class="info-content">{{ programa.codigo }}</span></li>
+        <li><strong>Nivel de Formación:</strong> <span class="info-content">{{ programa.get_nivel_formacion_display }}</span></li>
+        <li><strong>Modalidad:</strong> <span class="info-content">{{ programa.get_modalidad_display }}</span></li>
+        <li><strong>Centro de Formación:</strong> <span class="info-content long-text">{{ programa.centro_formacion }}</span></li>
+        {% if programa.regional %}
+        <li><strong>Regional:</strong> <span class="info-content">{{ programa.regional }}</span></li>
+        {% endif %}
+        <li><strong>Duración:</strong> <span class="info-content">{{ programa.duracion_meses }} meses ({{ programa.duracion_horas }} horas)</span></li>
+        <li><strong>Fecha Creación:</strong> <span class="info-content">{{ programa.fecha_creacion|date:"d/m/Y" }}</span></li>
+        <li><strong>Fecha Registro:</strong> <span class="info-content">{{ programa.fecha_registro|date:"d/m/Y" }}</span></li>
+    </ul>
+</div>
+{% endblock %}
