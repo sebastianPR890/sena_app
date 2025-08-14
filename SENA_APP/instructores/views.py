@@ -1,6 +1,11 @@
+from pyexpat.errors import messages
 from django.http import HttpResponse
 from django.template import loader
 from django.shortcuts import get_object_or_404
+from django.contrib import messages
+from django.views.generic.edit import FormView
+
+from .forms import InstructorForm
 from .models import Instructor
 
 # Create your views here.
@@ -28,3 +33,19 @@ def detalle_instructor(request, instructor_id):
     }
     
     return HttpResponse(template.render(context, request))
+
+class InstructorFormView(FormView):
+    form_class = InstructorForm
+    template_name = 'crear_instructor.html'
+    success_url = '../instructoresinstructores/'
+    def form_valid(self, form):
+        instructor = form.save()
+        messages.success(
+            self.request, f"El instructor {instructor.nombre} {instructor.apellido} se ha creado correctamente."
+            )
+        return super().form_valid(form)
+    def form_invalid(self, form):
+        messages.error(
+            self.request, "Error al crear el instructor. Por favor, corrige los errores."
+            )
+        return super().form_invalid(form)

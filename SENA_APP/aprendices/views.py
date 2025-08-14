@@ -1,9 +1,13 @@
 from django.http import HttpResponse
 from django.template import loader
+
+from .forms import AprendizForm
 from .models import Aprendiz, Curso
-from django.shortcuts import get_object_or_404
 from instructores.models import Instructor
+from django.shortcuts import get_object_or_404
+from .models import Aprendiz
 from programas.models import Programa
+from django.views.generic.edit import FormView
 
 def aprendices(request):
     lista_aprendices = Aprendiz.objects.all().order_by('apellido', 'nombre')
@@ -14,7 +18,6 @@ def aprendices(request):
     'total_aprendices': lista_aprendices.count(),
     }
     return HttpResponse(template.render(context, request))
-
 def inicio(request):
     # Estadísticas generales
     total_aprendices = Aprendiz.objects.count()
@@ -31,10 +34,7 @@ def inicio(request):
         'total_instructores': total_instructores,
         'total_programas': total_programas,
     }
-    
     return HttpResponse(template.render(context, request))
-
-
 def lista_cursos(request):
     cursos = Curso.objects.all().order_by('-fecha_inicio')
     template = loader.get_template('lista_cursos.html')
@@ -60,7 +60,6 @@ def detalle_curso(request, curso_id):
     }
     
     return HttpResponse(template.render(context, request))
-
 def detalle_aprendiz(request, aprendiz_id):
     aprendiz = get_object_or_404(Aprendiz, id=aprendiz_id)
     template = loader.get_template('detalle_aprendiz.html')
@@ -70,3 +69,12 @@ def detalle_aprendiz(request, aprendiz_id):
     }
     
     return HttpResponse(template.render(context, request))
+class AprendizFormView(FormView):
+    template_name = "agregar_aprendiz.html"
+    form_class = AprendizForm
+    success_url = "/aprendices/"
+    # Metodo para guardar el Formulario
+    
+    def form_valid(self, form):
+        form.save()
+        return super().form_valid(form) 

@@ -1,0 +1,134 @@
+{% extends 'master.html' %}
+
+{% block content %}
+<div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-chalkboard-teacher"></i> Agregar Instructor
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.documento_identidad.label}}<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="documento_identidad" name="documento_identidad" maxlength="20" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.tipo_documento.label}}<span class="text-danger">*</span></label>
+                                    <select class="form-control" id="tipo_documento" name="tipo_documento" required>
+                                        <option value="">Seleccione...</option>
+                                        <option value="CC">Cédula de Ciudadanía</option>
+                                        <option value="CE">Cédula de Extranjería</option>
+                                        <option value="TI">Tarjeta de Identidad</option>
+                                        <option value="PA">Pasaporte</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.nombre.label}}<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre" maxlength="100" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.apellido.label}}<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="apellido" name="apellido" maxlength="100" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.telefono.label}}<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="telefono" name="telefono" maxlength="10" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.correo.label}}<span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="correo" name="correo" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.fecha_nacimiento.label}}<span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.ciudad.label}}<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="ciudad" name="ciudad" maxlength="100" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label>{{form.direccion.label}}<span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="direccion" name="direccion" rows="3" required></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.nivel_educativo.label}}<span class="text-danger">*</span></label>
+                                    <select class="form-control" id="nivel_educativo" name="nivel_educativo" required>
+                                        <option value="">Seleccione...</option>
+                                        <option value="TEC">Técnico</option>
+                                        <option value="TLG">Tecnólogo</option>
+                                        <option value="PRO">Profesional</option>
+                                        <option value="ESP">Especialista</option>
+                                        <option value="MAG">Magister</option>
+                                        <option value="DOC">Doctor</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.especialidad.label}}<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="especialidad" name="especialidad" maxlength="100" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.anos_experiencia.label}}<span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="anos_experiencia" name="anos_experiencia" min="0" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.fecha_vinculacion.label}}<span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="fecha_vinculacion" name="fecha_vinculacion" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.fecha_registro.label}}<span class="text-danger">*</span></label>
+                                    <input type="datetime-local" class="form-control" id="fecha_registro" name="fecha_registro" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="activo" name="activo" checked>
+                                        <label>{{form.activo.label}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="button-group">
+                                <a href="#" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i> Guardar Instructor
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="info-text">
+                    <i class="fas fa-info-circle"></i> 
+                    Los campos marcados con <span class="text-danger">*</span> son obligatorios.
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

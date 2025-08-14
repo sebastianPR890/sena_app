@@ -7,9 +7,7 @@
     <h1>Lista de Instructores SENA</h1>
     <div class="info-count">
         <span>Total: {{ total_instructores }} Instructores registrados</span>
-        <a href="{% url 'admin:instructores_instructor_add' %}" class="btn-primary">
-            Nuevo Instructor
-        </a>
+        <a href="{% url 'instructores:crear_instructor' %}" class="btn-primary">Nuevo Instructor</a>
     </div>
 </div>
 

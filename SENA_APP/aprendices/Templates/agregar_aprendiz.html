@@ -1,0 +1,76 @@
+{% extends 'master.html' %}
+
+<!-- template para agregar aprendices segun el formulario forms.py -->
+<!-- elimina todos los class-->
+{% block content %}
+<div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-user-plus"></i> Agregar Aprendiz
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.documento_identidad.label}}<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="documento_identidad" name="documento_identidad" maxlength="20" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.nombre.label}}<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre" maxlength="100" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.apellido.label}}<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="apellido" name="apellido" maxlength="100" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.telefono.label}}</label>
+                                    <input type="text" class="form-control" id="telefono" name="telefono" maxlength="10">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.correo.label}}<span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="correo" name="correo" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label>{{form.fecha_nacimiento.label}}</label>
+                                    <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label>{{form.ciudad.label}}<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="ciudad" name="ciudad" maxlength="100" required>
+                                </div>
+                            </div>
+                            <div class="button-group">
+                                <a href="#" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Guardar Aprendiz
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="info-text">
+                    <i class="fas fa-info-circle"></i> 
+                    Los campos marcados con <span class="text-danger">*</span> son obligatorios.
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

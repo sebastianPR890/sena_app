@@ -5,9 +5,7 @@
     <h1>Lista de Aprendices SENA</h1>
     <div class="info-count">
         <span>Total: {{ total_aprendices }} aprendices</span>
-        <a href="{% url 'admin:aprendices_aprendiz_add' %}" class="btn-primary">
-            Nuevo Aprendiz
-        </a>
+        <a href="{% url 'aprendices:agregar_aprendiz' %}" class="btn-primary">Nuevo Aprendiz</a>
     </div>
 </div>
 
